@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parabéns, meu amor!</title>
+<link rel="icon" type="image/x-icon" href="https://i.postimg.cc/d0ky5tk8/heart.jpg">
+
+
+<style>
+
+*{
+    margin:0;
+    padding:0;  
+    box-sizing:border-box;
+    font-family:Segoe UI, sans-serif;
+}
+
+body{
+    background:#32552b;
+    display:flex;
+    justify-content:center;
+    padding:60px 20px;
+}
+
+/* Container aumenta quando abre */
+.container{
+    width:400px;
+}
+
+/* Carta */
+.carta{
+    background:#f5f0e5;
+    border-radius:12px;
+    padding:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.25);
+
+    max-height:0;
+    overflow:hidden;
+    transition:.8s;
+
+    /* esconde completamente a carta */
+    margin-bottom:0;
+    transform:translateY(120px);
+}
+
+/* Aberta */
+.container.aberto .carta{
+    max-height:2000px;
+    margin-bottom:20px;
+    transform:translateY(0);
+}
+
+/* Foto */
+.foto{
+    width:100%;
+    height:300px;
+    border:3px dashed #556b2f;
+    border-radius:10px;
+    overflow:hidden;
+    margin-bottom:20px;
+}
+
+.foto img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+h1{
+    color:#445233;
+    text-align:center;
+    margin-bottom:20px;
+}
+
+p{
+    line-height:1.8;
+    margin-bottom:15px;
+    color:#333;
+}
+
+.assinatura{
+    margin-top:30px;
+    text-align:right;
+    font-weight:bold;
+    color:#445233;
+}
+
+/* Envelope */
+.envelope{
+    position:relative;
+    width:100%;
+    height:220px;
+    background:#9c8b67;
+    cursor:pointer;
+}
+
+/* Parte branca */
+.envelope::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#ece8de;
+    clip-path:polygon(0 0,100% 0,50% 58%);
+}
+
+/* Aba verde */
+.envelope::after{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:110%;
+    background:#596744;
+    clip-path:polygon(0 0,50% 55%,100% 0);
+}
+
+/* Texto */
+.clique{
+    position:absolute;
+    bottom:20px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-weight:bold;
+    z-index: 5;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container" id="container">
+
+    <!-- CARTA -->
+    <div class="carta">
+
+        <div class="foto">
+            <img src="IMG-20260527-WA0020.jpg">
+        </div>
+
+        <h1>Parabéns, Meu amor</h1>
+
+        <p>
+            Ficou muito orgulho da sua conquista, que venham mais e mais conquistas na sua vida, você é uma pessoa maravilhosa e merece muito!
+        </p>
+
+        <p>
+            Estive aqui estudando e pensando em você, tanto que fiz essa carta virtual porque você falou que gosta das minhas nerdices então acho valido isso
+        </p>
+
+        <p>
+            Você não sabe o quanto seu amor já me salvou e eu fico muito feliz com isso, agradeço de coração tudo que você tem feito por mim e espero que possamos ter muitos momentos juntos!
+        </p>
+
+        <p>
+            OBS: to fazendo isso quebrando cabeça de madrugada eu e meu amigo chatgpt
+            2.OBS: não tenho foto junta com você então achei justo colocar a foto que eu mais gosto sua!
+        </p>
+        <div class="assinatura">
+            Com carinho,<br>
+            Juan seu homem :) 
+        </div>
+
+    </div>
+
+    <!-- ENVELOPE -->
+    <div class="envelope" id="envelope">
+        <div class="clique">
+            ✉ Clique para abrir
+        </div>
+    </div>
+
+</div>
+
+<script>
+
+const envelope = document.getElementById("envelope");
+const container = document.getElementById("container");
+
+envelope.onclick = () => {
+    container.classList.toggle("aberto");
+}
+
+</script>
+
+</body>
+</html>
